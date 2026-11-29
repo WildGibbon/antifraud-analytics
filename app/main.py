@@ -6,6 +6,7 @@ from starlette.responses import RedirectResponse
 from app.seed import seed
 from app.auth.service import UnauthenticatedException, UnauthorizedException
 from app.auth.routes import router as auth_router
+from app.student.routes import router as student_router
 from app.templates.templates import templates
 from starlette.requests import Request
 app = fastapi.FastAPI()
@@ -45,4 +46,7 @@ def handle_exception(
 
 
 app.include_router(auth_router)
+app.include_router(student_router)
+
+
 seed()

@@ -1,5 +1,6 @@
 import secrets
 
+from app.auth.model import User
 from app.auth.repository import LoginRepository
 from hashlib import sha256
 
@@ -34,3 +35,22 @@ class LoginService:
 
     def delete_session(self, session_token: str):
         self._repo.delete_session(session_token)
+
+    
+    def get_user_require_session(self, session_id: str | None):
+        user = self._repo.get_user_by_session(session_id)
+    
+        if user is None:
+            raise UnauthenticatedException()
+    
+        return user
+
+    def require_min_role(self, user: User, role: str):
+        privilege = {
+            "user": 1,
+            "moderator": 2,
+            "admin": 3,
+        }
+
+        if privilege[user.role] < privilege[role]:
+            raise UnauthorizedException()

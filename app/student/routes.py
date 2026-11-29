@@ -6,13 +6,13 @@ from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 from starlette.requests import Request
 
-from app.student.dependencies import get_user_require_session, require_min_role
+from app.auth.dependencies import RequireSessionUserDep, require_min_role, require_session
 from app.student.model import Student
 from app.student.service import get_all_students, get_student, edit_student_by_id
 from app.templates.templates import templates
 from app.database import get_db
 
-router = APIRouter(dependencies=[Depends(get_user_require_session)])
+router = APIRouter(dependencies=[Depends(require_session)])
 
 @router.get("/students")
 def get_students(
