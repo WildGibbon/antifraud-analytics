@@ -1,4 +1,4 @@
-from app.auth.model import User, Session as UserSession
+from src.app.auth.model import User, Session as UserSession
 from sqlalchemy.orm import Session as OrmSession
 from sqlalchemy import select, delete
 

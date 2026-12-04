@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    {% if tx.isFlaggedFraud %}<mark>FRAUD</mark> <br><br> {% endif %}
+    <code>  {{ tx.tx_id }}</code> : {{ tx.type.lower() }}
+</h1>
+<hr>
+<p>
+    <strong>Amount:</strong> {{ tx.amount }}
+    <br>
+    <strong>Step:</strong> {{ tx.step }}
+</p>
+
+<blockquote>
+    <code>{{ tx.nameOrig }}</code> ({{ tx.oldbalanceOrg }})
+    &rarr;
+    <code>{{ tx.nameDest }}</code> ({{ tx.oldbalanceDest }})
+</blockquote>
+<hr>
+
+{% if tx.isFlaggedFraud %}
+    <details>
+        <summary>Commentary</summary>
+        <blockquote> {{ tx.comment }} </blockquote>
+    </details>
+{% endif %}
+
+<details>
+    <summary>All transaction params</summary>
+    <table>
+        <tbody>
+            <tr> <th>row_id</th><td>{{ tx.row_id }}</td> </tr>
+            <tr> <th>tx_id</th><td><code>{{ tx.tx_id }}</code></td> </tr>
+            <tr> <th>step</th><td>{{ tx.step }}</td> </tr>
+            <tr> <th>type</th><td>{{ tx.type }}</td> </tr>
+            <tr> <th>amount</th><td>{{ tx.amount }}</td> </tr>
+            <tr> <th>nameOrig</th><td><code>{{ tx.nameOrig }}</code></td> </tr>
+            <tr> <th>oldbalanceOrg</th><td>{{ tx.oldbalanceOrg }}</td> </tr>
+            <tr> <th>nameDest</th><td><code>{{ tx.nameDest }}</code></td> </tr>
+            <tr> <th>oldbalanceDest</th><td>{{ tx.oldbalanceDest }}</td> </tr>
+            <tr> <th>isFrozen</th><td><code>{{ tx.isFrozen }}</code></td> </tr>
+            <tr> <th>isFlaggedFraud</th><td><code>{% if tx.isFlaggedFraud %} True {% else %} False {% endif %}</code></td></tr>
+        </tbody>
+    </table>
+</details>
+{% endblock %}

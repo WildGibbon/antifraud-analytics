@@ -1,7 +1,7 @@
 import secrets
 
-from app.auth.model import User
-from app.auth.repository import LoginRepository
+from src.app.auth.model import User
+from src.app.auth.repository import LoginRepository
 from hashlib import sha256
 
 

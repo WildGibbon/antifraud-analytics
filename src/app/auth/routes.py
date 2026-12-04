@@ -3,8 +3,8 @@ from typing import Annotated
 from fastapi import APIRouter, Form
 from starlette.requests import Request
 from starlette.responses import RedirectResponse
-from app.auth.dependencies import LoginServiceDep
-from app.templates.templates import templates
+from src.app.auth.dependencies import LoginServiceDep
+from src.app.templates.templates import templates
 
 router = APIRouter()
 
@@ -55,6 +55,6 @@ def logout(
         return response
 
     service.delete_session(session_id)
-    response.delete_cookie(session_id)
+    response.delete_cookie("session_id")
 
     return response

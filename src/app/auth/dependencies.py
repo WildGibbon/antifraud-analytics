@@ -1,15 +1,14 @@
-from functools import wraps
 from typing import Annotated
 
 from fastapi import Depends
 from starlette.requests import Request
 
-from app.auth.model import User
-from app.auth.repository import LoginRepository
+from src.app.auth.model import User
+from src.app.auth.repository import LoginRepository
 from sqlalchemy.orm import Session
 
-from app.auth.service import LoginService
-from app.database import get_db
+from src.app.auth.service import LoginService
+from src.app.database import get_db
 
 
 def create_repository(db: Annotated[Session, Depends(get_db)]):
