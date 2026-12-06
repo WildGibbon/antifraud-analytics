@@ -15,7 +15,6 @@ class LoginRepository:
     def insert_session(self, user_id: int, session_id: str):
         session = UserSession(id=session_id, user_id=user_id)
         self._db.add(session)
-        self._db.commit()
 
     def get_user_by_session(self, session_id: str | None):
         query = select(User).join(UserSession).where(UserSession.id == session_id)
@@ -24,4 +23,3 @@ class LoginRepository:
 
     def delete_session(self, session_id: str):
         self._db.execute(delete(UserSession).where(UserSession.id == session_id))
-        self._db.commit()

@@ -3,7 +3,9 @@
 {% block content %}
 
 <h1>
-    {% if tx.isFlaggedFraud %}<mark>FRAUD</mark> <br><br> {% endif %}
+    {% if tx.isFlaggedFraud %} <mark>FRAUD</mark> {% endif %}
+    {% if tx.isFrozen %} <mark>FROZEN</mark> {% endif %}
+    {% if tx.isFrozen or tx.isFlaggedFraud %} <br><br> {% endif %}
     <code>  {{ tx.tx_id }}</code> : {{ tx.type.lower() }}
 </h1>
 <hr>
@@ -20,10 +22,21 @@
 </blockquote>
 <hr>
 
-{% if tx.isFlaggedFraud %}
+{% if ticket %}
+<form method="get" action="/transactions/{{ tx.tx_id }}/ticket">
+    <button type="submit"> Edit ticket </button>
+</form>
+{% else %}tx
+<form method="post" action="/api/transactions/{{ tx.tx_id }}/ticket/create">
+    <button type="submit"> Create ticket </button>
+</form>
+{% endif %}
+
+
+{% if ticket %}
     <details>
         <summary>Commentary</summary>
-        <blockquote> {{ tx.comment }} </blockquote>
+        <blockquote> {{ ticket.comment }} </blockquote>
     </details>
 {% endif %}
 
@@ -40,8 +53,8 @@
             <tr> <th>oldbalanceOrg</th><td>{{ tx.oldbalanceOrg }}</td> </tr>
             <tr> <th>nameDest</th><td><code>{{ tx.nameDest }}</code></td> </tr>
             <tr> <th>oldbalanceDest</th><td>{{ tx.oldbalanceDest }}</td> </tr>
-            <tr> <th>isFrozen</th><td><code>{{ tx.isFrozen }}</code></td> </tr>
-            <tr> <th>isFlaggedFraud</th><td><code>{% if tx.isFlaggedFraud %} True {% else %} False {% endif %}</code></td></tr>
+            <tr> <th>isFrozen</th><td><code>{{ ticket.frozen }}</code></td> </tr>
+            <tr> <th>isFlaggedFraud</th><td><code>{% if ticket.flagged_fraud %} True {% else %} False {% endif %}</code></td></tr>
         </tbody>
     </table>
 </details>

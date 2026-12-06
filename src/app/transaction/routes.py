@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Depends
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Form
 from starlette.requests import Request
 from starlette.responses import RedirectResponse
 
-from src.app.auth.dependencies import require_session
+from src.app.auth.dependencies import require_session, require_min_role
 from src.app.templates.templates import templates
 from src.app.transaction.dependencies import TransactionServiceDep
 
@@ -38,10 +40,61 @@ def get_transaction(
         service: TransactionServiceDep,
 ):
     tx = service.get_transaction(tx_id)
+    ticket = service.get_ticket(tx_id)
 
     return templates.TemplateResponse(
         name="transaction_info.html",
-        context={"tx": tx},
+        context={"tx": tx, "ticket": ticket},
         request=request
     )
 
+@router.get(
+    path="/transactions/{tx_id}/ticket",
+    dependencies=[Depends(require_min_role("moderator"))]
+)
+def get_transaction_ticket(
+        request: Request,
+        tx_id,
+        service: TransactionServiceDep,
+):
+    tx = service.get_transaction(tx_id)
+    ticket = service.get_ticket(tx_id)
+
+    return templates.TemplateResponse(
+        name="transaction_ticket.html",
+        context={"tx": tx, "ticket": ticket},
+        request=request
+    )
+
+@router.post(
+    path="/api/transactions/{tx_id}/ticket",
+    dependencies=[Depends(require_min_role("moderator"))],
+)
+def edit_transaction_ticket(
+        tx_id,
+        service: TransactionServiceDep,
+        comment: Annotated[str, Form()],
+        frozen: Annotated[bool, Form()] = False,
+        flagged_fraud: Annotated[bool, Form()] = False,
+):
+    service.update_ticket(tx_id, frozen, flagged_fraud, comment)
+
+    return RedirectResponse(
+        url=f"/transactions/{tx_id}",
+        status_code=303
+    )
+
+@router.post(
+    path="/api/transactions/{tx_id}/ticket/create",
+    dependencies=[Depends(require_min_role("moderator"))],
+)
+def create_transaction_ticket(
+        tx_id,
+        service: TransactionServiceDep,
+):
+    service.create_ticket(tx_id)
+
+    return RedirectResponse(
+        url=f"/transactions/{tx_id}/ticket",
+        status_code=303
+    )

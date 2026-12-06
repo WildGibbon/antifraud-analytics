@@ -15,6 +15,3 @@ class Transaction:
     oldbalanceDest: float
 
     isFraud: bool
-    isFlaggedFraud: bool
-    comment: str | None = None
-    isFrozen: bool = False
