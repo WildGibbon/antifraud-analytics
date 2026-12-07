@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Aggregation</h2>
+
+{% if error %}
+<blockquote>{{ error }}</blockquote>
+{% endif %}
+<hr>
+<h3>Sum on segment(by steps)</h3>
+<form method="get" action="/aggregation">
+    <label>
+        start
+        <input name="start" type="number" placeholder="min: {{ min }}">
+    </label>
+    <label>
+        end
+        <input name="end" type="number" placeholder="max: {{ max }}">
+    </label>
+
+    <button type="submit">Search</button>
+</form>
+{% if sum != 0 and sum is not none %}
+<blockquote>sum: {{ sum }}</blockquote>
+{% endif %}
+
+{% endblock %}

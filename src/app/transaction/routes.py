@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, List
 
 from fastapi import APIRouter, Depends, Form
 from starlette.requests import Request
@@ -36,7 +36,7 @@ def search_transaction(
 @router.get("/transactions/{tx_id}")
 def get_transaction(
         request: Request,
-        tx_id,
+        tx_id: str,
         service: TransactionServiceDep,
 ):
     tx = service.get_transaction(tx_id)
@@ -54,7 +54,7 @@ def get_transaction(
 )
 def get_transaction_ticket(
         request: Request,
-        tx_id,
+        tx_id: str,
         service: TransactionServiceDep,
 ):
     tx = service.get_transaction(tx_id)
@@ -71,7 +71,7 @@ def get_transaction_ticket(
     dependencies=[Depends(require_min_role("moderator"))],
 )
 def edit_transaction_ticket(
-        tx_id,
+        tx_id: str,
         service: TransactionServiceDep,
         comment: Annotated[str, Form()],
         frozen: Annotated[bool, Form()] = False,
@@ -86,10 +86,10 @@ def edit_transaction_ticket(
 
 @router.post(
     path="/api/transactions/{tx_id}/ticket/create",
-    dependencies=[Depends(require_min_role("moderator"))],
+    dependencies=[Depends(require_min_role("admin"))],
 )
 def create_transaction_ticket(
-        tx_id,
+        tx_id: str,
         service: TransactionServiceDep,
 ):
     service.create_ticket(tx_id)
@@ -97,4 +97,58 @@ def create_transaction_ticket(
     return RedirectResponse(
         url=f"/transactions/{tx_id}/ticket",
         status_code=303
+    )
+
+@router.post(
+    path="/api/transactions/{tx_id}/ticket/delete",
+    dependencies=[Depends(require_min_role("admin"))],
+)
+def delete_transaction_ticket(
+        tx_id: str,
+        service: TransactionServiceDep,
+):
+    service.delete_ticket(tx_id)
+
+    return RedirectResponse(
+        url=f"/transactions/{tx_id}",
+        status_code=303
+    )
+
+@router.get("/aggregation")
+def aggregate(
+        request: Request,
+        service: TransactionServiceDep,
+        start: int | None = None,
+        end: int | None = None,
+):
+    if start is not None and end is not None:
+        try:
+            sum = int(service.get_sum_on_steps(start, end))
+
+            return templates.TemplateResponse(
+                name="aggregations.html",
+                request=request,
+                context={
+                    "sum": sum,
+                    "min": service.get_min_step(),
+                    "max": service.get_max_step()
+                },
+            )
+        except Exception:
+            return templates.TemplateResponse(
+                name="aggregations.html",
+                request=request,
+                context={
+                    "min": service.get_min_step(),
+                    "max": service.get_max_step()
+                },
+            )
+
+    return templates.TemplateResponse(
+        name="aggregations.html",
+        request=request,
+        context={
+            "min": service.get_min_step(),
+            "max": service.get_max_step()
+        },
     )

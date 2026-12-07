@@ -3,9 +3,9 @@
 {% block content %}
 
 <h1>
-    {% if tx.isFlaggedFraud %} <mark>FRAUD</mark> {% endif %}
-    {% if tx.isFrozen %} <mark>FROZEN</mark> {% endif %}
-    {% if tx.isFrozen or tx.isFlaggedFraud %} <br><br> {% endif %}
+    {% if ticket.flagged_fraud %} <mark>FRAUD</mark> {% endif %}
+    {% if ticket.frozen %} <mark>FROZEN</mark> {% endif %}
+    {% if ticket.frozen or ticket.flagged_fraud %} <br><br> {% endif %}
     <code>  {{ tx.tx_id }}</code> : {{ tx.type.lower() }}
 </h1>
 <hr>
@@ -26,7 +26,10 @@
 <form method="get" action="/transactions/{{ tx.tx_id }}/ticket">
     <button type="submit"> Edit ticket </button>
 </form>
-{% else %}tx
+<form method="post" action="/api/transactions/{{ tx.tx_id }}/ticket/delete">
+    <button type="submit"> Delete ticket </button>
+</form>
+{% else %}
 <form method="post" action="/api/transactions/{{ tx.tx_id }}/ticket/create">
     <button type="submit"> Create ticket </button>
 </form>
