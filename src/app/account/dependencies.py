@@ -7,7 +7,7 @@ from src.app.account.service import AccountService
 
 
 def create_service(request: Request):
-    return AccountService(request.app.state.account_txs)
+    return AccountService(request.app.state.account_txs, request.app.state.minhash)
 
 
 AccountServiceDep = Annotated[AccountService, Depends(create_service)]

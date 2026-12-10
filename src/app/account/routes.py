@@ -50,6 +50,7 @@ def get_account(
             "account": account,
             "txs": txs,
             "total_amount": round(sum(tx.amount for tx in txs), 2),
+            "similar": service.get_similar(account),
         },
         request=request,
     )

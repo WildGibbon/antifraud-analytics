@@ -55,6 +55,15 @@ async def lifespan(app: FastAPI):
 
     app.state.dashboard_static = build_dashboard_static(app.state.transactions)
 
+    app.state.minhash = MinHash()
+    for account, txs in app.state.account_txs.items():
+        neighbors = {
+            str(tx.nameDest) if str(tx.nameOrig) == account else str(tx.nameOrig)
+            for tx in txs
+        }
+        if len(neighbors) >= 2:
+            app.state.minhash.add(account, neighbors)
+
     yield
 
 app = fastapi.FastAPI(lifespan=lifespan)

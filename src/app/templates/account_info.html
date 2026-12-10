@@ -11,6 +11,31 @@
 </p>
 <hr>
 
+<h3>Similar accounts by relations</h3>
+{% if similar %}
+<table>
+    <thead>
+        <tr>
+            <th>account</th>
+            <th>similarity</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for other, similarity in similar %}
+        <tr>
+            <td><a href="/accounts/{{ other }}">{{ other }}</a></td>
+            <td>{{ (similarity * 100) | round(1) }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No similar</p>
+{% endif %}
+
+<hr>
+
+<h3>Transactions</h3>
 <table>
     <thead>
         <tr>
