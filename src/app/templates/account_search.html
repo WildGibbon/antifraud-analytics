@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Account search</h2>
+
+{% if error %}
+<blockquote>{{ error }}</blockquote>
+{% endif %}
+
+<form method="get" action="/accounts">
+    <label>
+        <input name="account" type="text" placeholder="example: 8724731955" value="{{ account or '' }}" required autofocus>
+    </label>
+    <button type="submit">Search</button>
+</form>
+
+{% endblock %}

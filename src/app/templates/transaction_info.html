@@ -6,7 +6,7 @@
     {% if ticket.flagged_fraud %} <mark>FRAUD</mark> {% endif %}
     {% if ticket.frozen %} <mark>FROZEN</mark> {% endif %}
     {% if ticket.frozen or ticket.flagged_fraud %} <br><br> {% endif %}
-    <code>  {{ tx.tx_id }}</code> : {{ tx.type.lower() }}
+    <code>  {{ tx.tx_id }}</code> : {{ tx.type }}
 </h1>
 <hr>
 <p>
@@ -16,9 +16,9 @@
 </p>
 
 <blockquote>
-    <code>{{ tx.nameOrig }}</code> ({{ tx.oldbalanceOrg }})
+    <a href="/accounts/{{ tx.nameOrig }}"><code>{{ tx.nameOrig }}</code></a>
     &rarr;
-    <code>{{ tx.nameDest }}</code> ({{ tx.oldbalanceDest }})
+    <a href="/accounts/{{ tx.nameDest }}"><code>{{ tx.nameDest }}</code></a>
 </blockquote>
 <hr>
 
@@ -52,11 +52,9 @@
             <tr> <th>step</th><td>{{ tx.step }}</td> </tr>
             <tr> <th>type</th><td>{{ tx.type }}</td> </tr>
             <tr> <th>amount</th><td>{{ tx.amount }}</td> </tr>
-            <tr> <th>nameOrig</th><td><code>{{ tx.nameOrig }}</code></td> </tr>
-            <tr> <th>oldbalanceOrg</th><td>{{ tx.oldbalanceOrg }}</td> </tr>
-            <tr> <th>nameDest</th><td><code>{{ tx.nameDest }}</code></td> </tr>
-            <tr> <th>oldbalanceDest</th><td>{{ tx.oldbalanceDest }}</td> </tr>
-            <tr> <th>isFrozen</th><td><code>{{ ticket.frozen }}</code></td> </tr>
+            <tr> <th>nameOrig</th><td><a href="/accounts/{{ tx.nameOrig }}"><code>{{ tx.nameOrig }}</code></a></td> </tr>
+            <tr> <th>nameDest</th><td><a href="/accounts/{{ tx.nameDest }}"><code>{{ tx.nameDest }}</code></a></td> </tr>
+            <tr> <th>isFrozen</th><td><code>{% if ticket.frozen %} True {% else %} False {% endif %}</code></td> </tr>
             <tr> <th>isFlaggedFraud</th><td><code>{% if ticket.flagged_fraud %} True {% else %} False {% endif %}</code></td></tr>
         </tbody>
     </table>

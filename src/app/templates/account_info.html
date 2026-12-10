@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1><code>{{ account }}</code></h1>
+<hr>
+<p>
+    <strong>Transactions:</strong> {{ txs | length }}
+    <br>
+    <strong>Total amount:</strong> {{ total_amount }}
+</p>
+<hr>
+
+<table>
+    <thead>
+        <tr>
+            <th>tx_id</th>
+            <th>step</th>
+            <th>type</th>
+            <th>amount</th>
+            <th>nameOrig</th>
+            <th>nameDest</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tx in txs %}
+        <tr>
+            <td><a href="/transactions/{{ tx.tx_id }}">{{ tx.tx_id }}</a></td>
+            <td>{{ tx.step }}</td>
+            <td>{{ tx.type }}</td>
+            <td>{{ tx.amount }}</td>
+            <td><a href="/accounts/{{ tx.nameOrig }}">{{ tx.nameOrig }}</a></td>
+            <td><a href="/accounts/{{ tx.nameDest }}">{{ tx.nameDest }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

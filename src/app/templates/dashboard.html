@@ -20,7 +20,8 @@
         <p>Tickets count: <strong>{{ tickets_count }}</strong></p>
         <p>Frozen count: <strong>{{ frozen_count }}</strong></p>
         <p>Frozen: <strong>{{ frozen_amount }}</strong></p>
-        <p>Fraud: <strong>{{ fraud_count }} ({{ fraud_percent }}%)</strong></p>
+        <p>Fraud: <strong>{{ fraud_count }} </strong></p>
+        <p>Bootstrap interval: <strong>{{ bootstrap_interval[0] }}-{{ bootstrap_interval[1] }}</strong></p>
     </div>
 
     <div class="box">
@@ -31,7 +32,7 @@
     </div>
 
     <div class="box">
-        <h3>Operation types</h3>
+        <h3>Operations types</h3>
         <div style="height: 260px;">
             <canvas id="typesChart"></canvas>
         </div>
@@ -57,8 +58,8 @@
                     <td>{{ tx.step }}</td>
                     <td>{{ tx.type }}</td>
                     <td>{{ tx.amount }}</td>
-                    <td>{{ tx.nameOrig }}</td>
-                    <td>{{ tx.nameDest }}</td>
+                    <td><a href="/accounts/{{ tx.nameOrig }}">{{ tx.nameOrig }}</a></td>
+                    <td><a href="/accounts/{{ tx.nameDest }}">{{ tx.nameDest }}</a></td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -104,7 +105,7 @@
             datasets: [
                 {
                     data: typesCounts,
-                    backgroundColor: ["#38bdf8", "#f87171", "#facc15", "#4ade80", "#a78bfa"]
+                    backgroundColor: ["#38bdf8", "#f87171", "#facc15", "#4ade80", "#a78bfa", "#f78bfa", "#a78bac"]
                 }
             ]
         },

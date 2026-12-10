@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from typing import List
-
 from src.app.transaction.dto import Transaction
 
 
@@ -20,3 +19,4 @@ class DashboardStatic:
     top_transactions: List[Transaction]
     min_step: int
     max_step: int
+    bootstrap_interval: tuple[int, int]

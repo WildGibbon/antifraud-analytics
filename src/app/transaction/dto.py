@@ -9,9 +9,6 @@ class Transaction:
     amount: float
 
     nameOrig: str
-    oldbalanceOrg: float
-
     nameDest: str
-    oldbalanceDest: float
 
     isFraud: bool

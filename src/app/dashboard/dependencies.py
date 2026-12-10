@@ -18,10 +18,9 @@ DashboardRepositoryDep = Annotated[DashboardRepository, Depends(create_repo)]
 
 def create_service(request: Request, repo: DashboardRepositoryDep):
     return DashboardService(
-        request.app.state.transactions,
+        request.app.state.dashboard_static,
         request.app.state.seg_tree,
         repo,
-        request.app.state,
     )
 
 
