@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<style>
+    .box {
+        border: 1px solid #64748b;
+        border-radius: 6px;
+        padding: 14px;
+        min-width: 0;
+    }
+</style>
+
+<div style="display: grid; grid-template-columns: 1fr 2.4fr; gap: 20px;">
+    <div class="box">
+        <h3>Summary</h3>
+        <p>Transactions count: <strong>{{ total_count }}</strong></p>
+        <p>Tickets count: <strong>{{ tickets_count }}</strong></p>
+        <p>Frozen count: <strong>{{ frozen_count }}</strong></p>
+        <p>Frozen: <strong>{{ frozen_amount }}</strong></p>
+        <p>Fraud: <strong>{{ fraud_count }} ({{ fraud_percent }}%)</strong></p>
+    </div>
+
+    <div class="box">
+        <h3>Hourly amount</h3>
+        <div style="height: 260px;">
+            <canvas id="hourlyChart"></canvas>
+        </div>
+    </div>
+
+    <div class="box">
+        <h3>Operation types</h3>
+        <div style="height: 260px;">
+            <canvas id="typesChart"></canvas>
+        </div>
+    </div>
+
+    <div class="box" style="max-height: 320px; overflow: auto;">
+        <h3>Top 15 transactions</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>tx_id</th>
+                    <th>Hour</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Sender</th>
+                    <th>Receiver</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tx in top_transactions %}
+                <tr>
+                    <td><a href="/transactions/{{ tx.tx_id }}">{{ tx.tx_id }}</a></td>
+                    <td>{{ tx.step }}</td>
+                    <td>{{ tx.type }}</td>
+                    <td>{{ tx.amount }}</td>
+                    <td>{{ tx.nameOrig }}</td>
+                    <td>{{ tx.nameDest }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const hoursLabels = {{ hours_labels | tojson }};
+    const hoursAmounts = {{ hours_amounts | tojson }};
+    const hoursFraudAmounts = {{ hours_fraud_amounts | tojson }};
+    const typesLabels = {{ types_labels | tojson }};
+    const typesCounts = {{ types_counts | tojson }};
+
+    new Chart(document.getElementById("hourlyChart"), {
+        type: "line",
+        data: {
+            labels: hoursLabels,
+            datasets: [
+                {
+                    label: "All transfers",
+                    data: hoursAmounts,
+                    borderColor: "#38bdf8"
+                },
+                {
+                    label: "Fraud",
+                    data: hoursFraudAmounts,
+                    borderColor: "#f87171"
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    new Chart(document.getElementById("typesChart"), {
+        type: "doughnut",
+        data: {
+            labels: typesLabels,
+            datasets: [
+                {
+                    data: typesCounts,
+                    backgroundColor: ["#38bdf8", "#f87171", "#facc15", "#4ade80", "#a78bfa"]
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    document.getElementById("range-btn").addEventListener("click", async () => {
+        const l = document.getElementById("step-l").value;
+        const r = document.getElementById("step-r").value;
+        const out = document.getElementById("range-out");
+
+        const resp = await fetch("/range-stats?l=" + encodeURIComponent(l) + "&r=" + encodeURIComponent(r));
+        const data = await resp.json();
+
+        out.hidden = false;
+        if (resp.ok) {
+            out.style.color = "";
+            out.textContent = "Count: " + data.count + " | Sum: " + data.sum;
+        } else {
+            out.style.color = "red";
+            out.textContent = data.error || "Request error";
+        }
+    });
+</script>
+
+{% endblock %}

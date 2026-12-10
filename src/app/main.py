@@ -11,6 +11,7 @@ import fastapi
 from fastapi import FastAPI
 from src.app.seed import seed
 from src.app.auth.routes import router as auth_router
+from src.app.dashboard.routes import router as dashboard_router
 from src.app.transaction.model import TransactionTicket
 from src.app.transaction.routes import router as tx_router
 from src.app.templates.templates import templates
@@ -50,3 +51,4 @@ def root(request: Request):
 register_exception_handlers(app)
 app.include_router(auth_router)
 app.include_router(tx_router)
+app.include_router(dashboard_router)
