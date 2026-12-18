@@ -14,6 +14,12 @@ def create_repo(db: Annotated[Session, Depends(get_db)]):
 TransactionRepositoryDep = Annotated[TicketRepository, Depends(create_repo)]
 
 def create_service(request: Request, repo: TransactionRepositoryDep):
-    return TransactionService(request.app.state.tx_map, repo, request.app.state.seg_tree, request.app.state.transactions)
+    return TransactionService(
+        request.app.state.tx_map,
+        repo,
+        request.app.state.seg_tree,
+        request.app.state.transactions,
+        request.app.state.tx_anomaly,
+    )
 
 TransactionServiceDep = Annotated[TransactionService, Depends(create_service)]

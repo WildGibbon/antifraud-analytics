@@ -41,10 +41,11 @@ def get_transaction(
 ):
     tx = service.get_transaction(tx_id)
     ticket = service.get_ticket(tx_id)
+    anomaly = service.get_anomaly(tx_id)
 
     return templates.TemplateResponse(
         name="transaction_info.html",
-        context={"tx": tx, "ticket": ticket},
+        context={"tx": tx, "ticket": ticket, "anomaly": anomaly},
         request=request
     )
 

@@ -25,10 +25,10 @@ def get_login(
 @router.post("/api/login")
 def login(
         service: LoginServiceDep,
-        login: Annotated[str, Form()],
-        password: Annotated[str, Form()],
+        login: Annotated[str | None, Form()] = None,
+        password: Annotated[str | None, Form()] = None,
 ):
-    if not service.check_user_password(login, password):
+    if login is None or password is None or not service.check_user_password(login, password):
         return RedirectResponse(
             url="/login?error=error",
             status_code=303,

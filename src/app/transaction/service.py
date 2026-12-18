@@ -23,15 +23,20 @@ class TransactionService:
             transactions_map,
             repo: TicketRepository,
             seg_tree: SegmentTree,
-            transactions: List[Transaction]
+            transactions: List[Transaction],
+            tx_anomaly: dict[str, tuple[int, float]] | None = None
     ):
         self._transactions_map = transactions_map
         self._repo = repo
         self._seg_tree = seg_tree
         self._transactions = transactions
+        self._tx_anomaly = tx_anomaly if tx_anomaly is not None else {}
 
     def get_transaction(self, tx_id: str) -> Transaction:
         return self._transactions_map[tx_id]
+
+    def get_anomaly(self, tx_id: str) -> tuple[int, float]:
+        return self._tx_anomaly.get(tx_id, (1, 0.0))
 
     def get_ticket(self, tx_id: str) -> TransactionTicket | None:
         return self._repo.get_ticket_by_id(tx_id)

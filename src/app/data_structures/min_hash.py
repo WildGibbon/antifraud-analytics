@@ -59,4 +59,5 @@ class MinHash:
         res = [(other, round(self.similarity(key, other), 3)) for other in candidates]
         res = [(other, sim) for other, sim in res if sim > 0]
         res.sort(key=lambda x: x[1], reverse=True)
+
         return res[:limit]

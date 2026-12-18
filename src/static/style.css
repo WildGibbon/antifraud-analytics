@@ -1,0 +1,477 @@
+/* ==========================================================================
+   ELEVATED SLATE DARK UI (Центровка + ширина 3/4 экрана)
+   ========================================================================== */
+
+:root {
+  --bg-main: #0f111a;
+  --bg-card: #161926;
+  --bg-card-elevated: #1e2233;
+  --bg-input: #0b0d14;
+
+  --text-main: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent: #6366f1;
+  --accent-light: #818cf8;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-focus: #6366f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.18), transparent),
+    radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.08), transparent);
+  background-attachment: fixed;
+  min-height: 100%;
+}
+
+/* Центровка и ширина 3/4 экрана (75%) */
+body {
+  width: 75%;
+  max-width: 1440px;
+  min-width: 320px;
+  margin: 0 auto;
+  padding: 28px 0 60px 0;
+  background: transparent;
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* На планшетах и телефонах автоматически расширяем, чтобы не было узко */
+@media (max-width: 1024px) {
+  body {
+    width: 92%;
+  }
+}
+
+/* ==========================================================================
+   1. НАВИГАЦИЯ (Меню сверху)
+   ========================================================================== */
+nav, header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  margin-bottom: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  color: transparent;
+}
+
+nav a, header a, body > a {
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 9px;
+  transition: all 0.2s ease;
+}
+
+nav a:hover, header a:hover, body > a:hover {
+  color: var(--text-main) !important;
+  background: var(--bg-card-elevated);
+}
+
+/* ==========================================================================
+   2. ФОРМЫ, ИНПУТЫ, ЧЕКБОКСЫ И КНОПКИ
+   ========================================================================== */
+form {
+  display: block; /* Теперь <br> и переносы строк работают как положено */
+  margin: 16px 0 28px 0;
+}
+
+/* Если форма состоит из одного инпута и кнопки (как поиск TX_0) — ставим в ряд */
+form:has(> input[type="text"]:only-of-type) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+form br {
+  display: block;
+  content: "";
+  margin-bottom: 14px;
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Если внутри label есть textarea — ставим подпись сверху */
+label:has(textarea) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Кастомные темные чекбоксы (убираем белый стандартный квадрат) */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin: 0;
+  background-color: var(--bg-input);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: all 0.15s ease;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--accent);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.45);
+}
+
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background-color: #ffffff;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+/* Текстовые поля и textarea */
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+select,
+textarea {
+  background-color: var(--bg-input) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  min-width: 280px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+  width: 100%;
+  max-width: 480px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--border-focus) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+}
+
+/* Кнопки */
+button,
+input[type="submit"],
+input[type="button"] {
+  background: linear-gradient(135deg, var(--accent), #7c3aed) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+button:active,
+input[type="submit"]:active {
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   3. ТИПОГРАФИКА И ССЫЛКИ
+   ========================================================================== */
+h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px 0;
+  color: var(--text-main);
+}
+
+h2, h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0 0 14px 0;
+}
+
+p {
+  color: var(--text-secondary);
+  margin: 8px 0;
+}
+
+a {
+  color: var(--accent-light);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.9rem;
+  transition: color 0.15s;
+}
+
+a:hover {
+  color: #c7d2fe;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   4. КОНТЕЙНЕРЫ И АККОРДЕОН <details> (На всю ширину 3/4 body)
+   ========================================================================== */
+main, .container, .transaction-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+details {
+  width: 100%;
+  margin-top: 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+summary {
+  padding: 14px 18px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background: var(--bg-card-elevated);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+summary:hover {
+  background: #252a3f;
+}
+
+/* ==========================================================================
+   5. ТАБЛИЦЫ
+   ========================================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  font-size: 0.9rem;
+}
+
+.dashboard-grid table, .card table {
+  background: transparent;
+}
+
+thead th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.15s ease;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+tbody th,
+tbody td {
+  padding: 11px 18px;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Фикс для таблицы внутри <details> (учитываем и <th>, и <td> в левой колонке) */
+details table th:first-child,
+details table td:first-child {
+  text-align: left !important; /* Прижимаем названия параметров влево */
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 0.85rem;
+  width: 240px; /* Фиксированная аккуратная ширина вместо 40% */
+}
+
+details table td:last-child {
+  text-align: left !important; /* Значения тоже слева — не нужно бегать глазами через весь экран */
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   6. КАРТОЧКИ ДАШБОРДА
+   ========================================================================== */
+.card, section, .dashboard-grid > div {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+}
+/* ==========================================================================
+   7. УБИРАЕМ ВЫРВИГЛАЗНЫЙ ЖЕЛТЫЙ <mark> (Бейдж ANOMALY)
+   ========================================================================== */
+mark {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fbbf24; /* Мягкий золотисто-янтарный текст */
+  background: rgba(245, 158, 11, 0.12); /* Полупрозрачный фон */
+  border: 1px solid rgba(245, 158, 11, 0.28); /* Тонкая рамка */
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   8. СТИЛЬНЫЙ ДИЗАЙН ДЛЯ <code> И БЛОКОВ <pre>
+   ========================================================================== */
+/* Инлайн-код внутри текста (например, `TX_52326` или `nameOrig`) */
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.86em;
+  color: #a5b4fc; /* Приятный лавандово-индиго оттенок */
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Многострочные блоки кода (например, JSON, SQL или логи) */
+pre {
+  background: #090b10;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); /* Акцентная полоска слева */
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  overflow-x: auto;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Сбрасываем двойную рамку/фон, если <code> лежит внутри <pre> */
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   9. МЯГКИЕ РАЗДЕЛИТЕЛЬНЫЕ ЛИНИИ <hr>
+   ========================================================================== */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+  margin: 20px 0;
+}
+
+/* ==========================================================================
+   10. ТЕМНЫЕ СКРОЛЛБАРЫ (Для всей страницы и внутренних карточек)
+   ========================================================================== */
+:root {
+  color-scheme: dark; /* Заставляет браузер переключить все системные скроллбары в темный режим */
+}
+
+/* Поддержка для Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+/* Поддержка для Chrome, Edge, Safari, Яндекс.Браузера */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+

@@ -50,7 +50,21 @@ def get_account(
             "account": account,
             "txs": txs,
             "total_amount": round(sum(tx.amount for tx in txs), 2),
+            "risk_score": service.get_risk_score(account),
             "similar": service.get_similar(account),
+            "anomalies": {tx.tx_id: service.get_tx_anomaly(tx.tx_id) for tx in txs},
         },
+        request=request,
+    )
+
+
+@router.get("/fraud-related")
+def get_fraud_related(
+    request: Request,
+    service: AccountServiceDep,
+):
+    return templates.TemplateResponse(
+        name="fraud_related.html",
+        context=service.get_fraud_related(),
         request=request,
     )

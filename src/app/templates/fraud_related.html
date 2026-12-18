@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Fraud related (PageRank)</h1>
+<hr>
+
+{% if transactions or accounts %}
+    <h3>Top 15 suspicious transactions</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>tx_id</th>
+                <th>step</th>
+                <th>type</th>
+                <th>amount</th>
+                <th>nameOrig</th>
+                <th>nameDest</th>
+                <th>score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tx, score in transactions %}
+            <tr>
+                <td><a href="/transactions/{{ tx.tx_id }}">{{ tx.tx_id }}</a></td>
+                <td>{{ tx.step }}</td>
+                <td>{{ tx.type }}</td>
+                <td>{{ tx.amount }}</td>
+                <td><a href="/accounts/{{ tx.nameOrig }}">{{ tx.nameOrig }}</a></td>
+                <td><a href="/accounts/{{ tx.nameDest }}">{{ tx.nameDest }}</a></td>
+                <td>{{ (score * 100) | round(2) }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h3>Top 15 related accounts</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>account</th>
+                <th>score</th>
+                <th>transactions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account, score, tx_count in accounts %}
+            <tr>
+                <td><a href="/accounts/{{ account }}">{{ account }}</a></td>
+                <td>{{ (score * 100) | round(2) }}%</td>
+                <td>{{ tx_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No fraud tickets yet. Flag a ticket as fraud to compute PageRank.</p>
+{% endif %}
+
+{% endblock %}

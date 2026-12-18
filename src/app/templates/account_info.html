@@ -8,6 +8,8 @@
     <strong>Transactions:</strong> {{ txs | length }}
     <br>
     <strong>Total amount:</strong> {{ total_amount }}
+    <br>
+    <strong>PageRank risk score:</strong> {{ (risk_score * 100) | round(2) }}%
 </p>
 <hr>
 
@@ -45,6 +47,7 @@
             <th>amount</th>
             <th>nameOrig</th>
             <th>nameDest</th>
+            <th>anomaly</th>
         </tr>
     </thead>
     <tbody>
@@ -56,6 +59,13 @@
             <td>{{ tx.amount }}</td>
             <td><a href="/accounts/{{ tx.nameOrig }}">{{ tx.nameOrig }}</a></td>
             <td><a href="/accounts/{{ tx.nameDest }}">{{ tx.nameDest }}</a></td>
+            <td>
+                {% if anomalies[tx.tx_id][0] == -1 %}
+                    <mark>ANOMALY</mark> ({{ anomalies[tx.tx_id][1] }})
+                {% else %}
+                    {{ anomalies[tx.tx_id][1] }}
+                {% endif %}
+            </td>
         </tr>
         {% endfor %}
     </tbody>

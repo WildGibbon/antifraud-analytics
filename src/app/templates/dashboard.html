@@ -2,7 +2,7 @@
 
 {% block content %}
 
-<h1>Dashboard</h1>
+<h2>Dashboard</h2>
 
 <style>
     .box {
@@ -16,12 +16,12 @@
 <div style="display: grid; grid-template-columns: 1fr 2.4fr; gap: 20px;">
     <div class="box">
         <h3>Summary</h3>
-        <p>Transactions count: <strong>{{ total_count }}</strong></p>
-        <p>Tickets count: <strong>{{ tickets_count }}</strong></p>
-        <p>Frozen count: <strong>{{ frozen_count }}</strong></p>
-        <p>Frozen: <strong>{{ frozen_amount }}</strong></p>
-        <p>Fraud: <strong>{{ fraud_count }} </strong></p>
-        <p>Bootstrap interval: <strong>{{ bootstrap_interval[0] }}-{{ bootstrap_interval[1] }}</strong></p>
+        <p>Transactions count: <code><strong>{{ total_count }}</strong></code></p>
+        <p>Tickets count: <code><strong>{{ tickets_count }}</strong></code></p>
+        <p>Frozen count: <code><strong>{{ frozen_count }}</strong></code></p>
+        <p>Frozen: <code><strong>{{ frozen_amount }}</strong></code></p>
+        <p>Fraud: <code><strong>{{ fraud_count }} </strong></code></p>
+        <p>Mean bootstrap interval: <code><strong>{{ bootstrap_interval[0] }} - {{ bootstrap_interval[1] }}</strong></code></p>
     </div>
 
     <div class="box">
@@ -75,45 +75,128 @@
     const typesLabels = {{ types_labels | tojson }};
     const typesCounts = {{ types_counts | tojson }};
 
-    new Chart(document.getElementById("hourlyChart"), {
-        type: "line",
-        data: {
-            labels: hoursLabels,
-            datasets: [
-                {
-                    label: "All transfers",
-                    data: hoursAmounts,
-                    borderColor: "#38bdf8"
-                },
-                {
-                    label: "Fraud",
-                    data: hoursFraudAmounts,
-                    borderColor: "#f87171"
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false
-        }
-    });
+    const darkChartTooltip = {
+    backgroundColor: '#0b0d14',
+    titleColor: '#f8fafc',
+    bodyColor: '#cbd5e1',
+    borderColor: 'rgba(255, 255, 255, 0.12)',
+    borderWidth: 1,
+    padding: 12,
+    cornerRadius: 10,
+    displayColors: true
+};
 
-    new Chart(document.getElementById("typesChart"), {
-        type: "doughnut",
-        data: {
-            labels: typesLabels,
-            datasets: [
-                {
-                    data: typesCounts,
-                    backgroundColor: ["#38bdf8", "#f87171", "#facc15", "#4ade80", "#a78bfa", "#f78bfa", "#a78bac"]
-                }
-            ]
+// 1. Линейный график (Hourly amount)
+new Chart(document.getElementById("hourlyChart"), {
+    type: "line",
+    data: {
+        labels: hoursLabels,
+        datasets: [
+            {
+                label: "All transfers",
+                data: hoursAmounts,
+                borderColor: "#6366f1", // Наш основной индиго
+                backgroundColor: "rgba(99, 102, 241, 0.16)", // Мягкая подсветка под линией
+                borderWidth: 2.5,
+                tension: 0.35, // Плавный изгиб линии вместо острых углов
+                fill: true,
+                pointRadius: 0, // Точки скрыты в покое, появляются при наведении
+                pointHoverRadius: 5,
+                pointHoverBackgroundColor: "#818cf8",
+                pointHoverBorderColor: "#ffffff"
+            },
+            {
+                label: "Fraud",
+                data: hoursFraudAmounts,
+                borderColor: "#fb7185", // Благородный кораллово-красный
+                backgroundColor: "rgba(251, 113, 133, 0.14)",
+                borderWidth: 2.5,
+                tension: 0.35,
+                fill: true,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                pointHoverBackgroundColor: "#fb7185",
+                pointHoverBorderColor: "#ffffff"
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+            mode: 'index',
+            intersect: false
         },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false
+        plugins: {
+            legend: {
+                labels: {
+                    color: "#cbd5e1",
+                    usePointStyle: true,
+                    boxWidth: 8,
+                    boxHeight: 6,
+                    padding: 16,
+                    font: { family: "'Inter', sans-serif", size: 12 }
+                }
+            },
+            tooltip: darkChartTooltip
+        },
+        scales: {
+            x: {
+                grid: { color: "rgba(255, 255, 255, 0.04)", drawBorder: false },
+                ticks: { color: "#64748b", font: { size: 11 } }
+            },
+            y: {
+                grid: { color: "rgba(255, 255, 255, 0.05)", drawBorder: false },
+                ticks: { color: "#64748b", font: { size: 11 } }
+            }
         }
-    });
+    }
+});
+
+// 2. Пончиковый график (Operations types)
+new Chart(document.getElementById("typesChart"), {
+    type: "doughnut",
+    data: {
+        labels: typesLabels,
+        datasets: [
+            {
+                data: typesCounts,
+                // Гармоничная неоново-пастельная палитра под #161926
+                backgroundColor: [
+                    "#6366f1", // Индиго
+                    "#06b6d4", // Циан
+                    "#10b981", // Изумрудный
+                    "#f59e0b", // Мягкий янтарь (в тон бейджу ANOMALY)
+                    "#ec4899", // Маджента
+                    "#8b5cf6", // Фиолетовый
+                    "#64748b"  // Приглушенный слейт
+                ],
+                borderColor: "#161926", // В цвет карточки, чтобы убрать дефолтную белую обводку!
+                borderWidth: 3,
+                hoverOffset: 6
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "68%", // Делаем кольцо более тонким и современным
+        plugins: {
+            legend: {
+                position: "right", // Легенда сбоку экономит место по высоте
+                labels: {
+                    color: "#cbd5e1",
+                    usePointStyle: true,
+                    boxWidth: 8,
+                    padding: 14,
+                    font: { family: "'Inter', sans-serif", size: 12 }
+                }
+            },
+            tooltip: darkChartTooltip
+        }
+    }
+});
+
 
     document.getElementById("range-btn").addEventListener("click", async () => {
         const l = document.getElementById("step-l").value;

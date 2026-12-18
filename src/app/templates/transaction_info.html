@@ -5,7 +5,8 @@
 <h1>
     {% if ticket.flagged_fraud %} <mark>FRAUD</mark> {% endif %}
     {% if ticket.frozen %} <mark>FROZEN</mark> {% endif %}
-    {% if ticket.frozen or ticket.flagged_fraud %} <br><br> {% endif %}
+    {% if anomaly[0] == -1 %} <mark>ANOMALY</mark> {% endif %}
+    {% if ticket.frozen or ticket.flagged_fraud or anomaly[0] == -1 %} <br><br> {% endif %}
     <code>  {{ tx.tx_id }}</code> : {{ tx.type }}
 </h1>
 <hr>
@@ -13,6 +14,8 @@
     <strong>Amount:</strong> {{ tx.amount }}
     <br>
     <strong>Step:</strong> {{ tx.step }}
+    <br>
+    <strong>Anomaly score:</strong> {{ anomaly[1] }}
 </p>
 
 <blockquote>
@@ -56,6 +59,7 @@
             <tr> <th>nameDest</th><td><a href="/accounts/{{ tx.nameDest }}"><code>{{ tx.nameDest }}</code></a></td> </tr>
             <tr> <th>isFrozen</th><td><code>{% if ticket.frozen %} True {% else %} False {% endif %}</code></td> </tr>
             <tr> <th>isFlaggedFraud</th><td><code>{% if ticket.flagged_fraud %} True {% else %} False {% endif %}</code></td></tr>
+            <tr> <th>anomalyScore</th><td><code>{{ anomaly[1] }}</code></td></tr>
         </tbody>
     </table>
 </details>
