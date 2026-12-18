@@ -23,6 +23,7 @@ async def lifespan(app: FastAPI):
     seed()
 
     txs = loader.load_transactions()
+
     app.state.transactions = txs
     app.state.tx_map, app.state.seg_tree = build_tx_state(txs)
     app.state.account_txs = build_account_txs(txs)

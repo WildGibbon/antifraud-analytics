@@ -53,7 +53,7 @@ class AccountService:
     def get_fraud_related(self, limit: int = 15) -> dict:
         scores = self._get_scores()
         if not scores:
-            return {"transactions": [], "accounts": []}
+            return {"accounts": []}
 
         seeds = set()
         for tx_id in self._flagged_tx_ids:
@@ -63,24 +63,6 @@ class AccountService:
                 seeds.add(str(tx.nameDest))
             except Exception:
                 continue
-
-        candidates = {}
-        for acc in scores:
-            for tx in self._account_txs.get(acc, ()):
-                if tx.tx_id not in self._flagged_tx_ids:
-                    candidates[tx.tx_id] = tx
-
-        top_txs = sorted(
-            (
-                (
-                    tx,
-                    scores.get(str(tx.nameOrig), 0.0) + scores.get(str(tx.nameDest), 0.0),
-                )
-                for tx in candidates.values()
-            ),
-            key=lambda item: (item[1], item[0].amount),
-            reverse=True,
-        )[:limit]
 
         top_accounts = sorted(
             (
@@ -92,4 +74,4 @@ class AccountService:
             reverse=True,
         )[:limit]
 
-        return {"transactions": top_txs, "accounts": top_accounts}
+        return {"accounts": top_accounts}

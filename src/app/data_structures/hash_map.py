@@ -64,10 +64,10 @@ if __name__ == "__main__":
     hashmap = HashMap()
 
     for i in range(100):
-        hashmap[str(i)] = "gay"
+        hashmap[str(i)] = "daun"
 
-    hashmap["101"] = "pidor"
+    hashmap["101"] = "debil"
     print(hashmap["101"])
     hashmap.remove("101")
-    hashmap["101"] = "pidor"
+    hashmap["101"] = "goy"
     hashmap.remove("101")

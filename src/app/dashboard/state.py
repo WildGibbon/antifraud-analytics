@@ -1,10 +1,10 @@
 from collections import Counter, defaultdict
-import heapq
 
 import numpy as np
 
 from src.app.dashboard.dto import DashboardStatic
 from src.app.data_structures.bootstrap import bootstrap
+from src.app.data_structures.min_heap import MinHeap
 from src.app.transaction.dto import Transaction
 
 
@@ -36,6 +36,16 @@ def build_dashboard_static(transactions: list[Transaction]) -> DashboardStatic:
     boot = bootstrap(amounts, repeats=1000, statistic=np.mean, seed=42)
     low, high = np.percentile(boot, [2.5, 97.5])
 
+    top_heap = MinHeap(key=lambda tx: tx.amount)
+    for tx in transactions:
+        if len(top_heap) < 15:
+            top_heap.push(tx)
+        elif tx.amount > top_heap.peek().amount:
+            top_heap.pop()
+            top_heap.push(tx)
+
+    top_transactions = [top_heap.pop() for _ in range(len(top_heap))][::-1]
+
     return DashboardStatic(
         total_count=total_count,
         total_amount=total_amount,
@@ -48,7 +58,7 @@ def build_dashboard_static(transactions: list[Transaction]) -> DashboardStatic:
         hours_labels=hours_labels,
         hours_amounts=[round(hour_amounts[h], 2) for h in hours_labels],
         hours_fraud_amounts=[round(hour_fraud[h], 2) for h in hours_labels],
-        top_transactions=heapq.nlargest(15, transactions, key=lambda tx: tx.amount),
+        top_transactions=top_transactions,
         min_step=hours_labels[0] if hours_labels else 0,
         max_step=hours_labels[-1] if hours_labels else 0,
         bootstrap_interval=(int(low), int(high)),
